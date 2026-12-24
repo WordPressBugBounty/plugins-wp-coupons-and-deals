@@ -3,7 +3,8 @@ function wpcd_get_default_template( $attributes, $is_premium_user ) {
      $couponType = isset($attributes['couponType']) ? $attributes['couponType'] : 'default';
      $discount = isset($attributes['discount']) ? $attributes['discount'] : '';
      $title = isset($attributes['title']) ? $attributes['title'] : '';
-     $title_tag = isset($attributes['titleTag']) ? $attributes['titleTag'] : 'p';
+     // Goes into HTML tag name position, where escaping is not a defence, so reduce it to a known tag.
+     $title_tag = wpcd_safe_title_tag( isset( $attributes['titleTag'] ) ? $attributes['titleTag'] : 'p' );
      $description = isset($attributes['description']) ? $attributes['description'] : '';
      $code = isset($attributes['code']) ? $attributes['code'] : '';
      $couponDealLabel = isset($attributes['couponDealLabel']) ? $attributes['couponDealLabel'] : '';

@@ -388,12 +388,22 @@ class WPCD_Assets {
 				'wp-color-picker'
 			), WPCD_Plugin::PLUGIN_VERSION, false );
 
-			$ajax_data = array(
-				'ajaxurl'   => admin_url( 'admin-ajax.php' ),
-				'nonce' => wp_create_nonce( 'wpcd-script-nonce' ),
-			);
+			/**
+			 * The screen check above is satisfied by any admin page carrying
+			 * post_type=wpcd_coupons in the query string, which every logged in
+			 * user can request. Only hand the import nonce to users who are
+			 * actually allowed to import.
+			 *
+			 * @since 3.2.10
+			 */
+			if ( current_user_can( WPCD_Plugin::ALLOWED_ROLE_META_CAP ) ) {
+				$ajax_data = array(
+					'ajaxurl'   => admin_url( 'admin-ajax.php' ),
+					'nonce' => wp_create_nonce( 'wpcd-script-nonce' ),
+				);
 
-			wp_localize_script( 'wpcd-admin-js', 'wpcd_ajax_script_import', $ajax_data );
+				wp_localize_script( 'wpcd-admin-js', 'wpcd_ajax_script_import', $ajax_data );
+			}
 		}
 	}
     /**

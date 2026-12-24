@@ -1,9 +1,9 @@
-===  WP Coupons and Deals - WordPress Coupon Plugin ===
+===  WP Coupons and Deals - Coupon Plugin for Affiliate Marketers ===
 Contributors: dotcamp, wpcdplugin, imtiazrayhan, istiakrayhan, mohmedelwany, ultimateblocks, wptb, wpleaders1, freemius
 Tags: coupon, coupons, deal, deals, affiliate
 Requires at least: 5.2
-Tested up to: 7.0
-Stable tag: 3.2.8
+Tested up to: 7.1
+Stable tag: 3.2.10
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -159,6 +159,22 @@ You can [__submit a feature request__](https://wpcouponsdeals.com/submit-new-fea
 11. Adding the widget.
 
 == Changelog ==
+
+= 3.2.10 =
+
+* Security: Fix Broken Access Control in the coupon import endpoint. Importing now requires the same capability as the coupon import screen.
+* Security: Fix Stored Cross Site Scripting through the coupon title tag, which is now limited to the paragraph and heading tags the editor offers.
+* Security: Fix Stored Cross Site Scripting through the coupon image URL, the coupon code and the coupon widget form fields.
+* FIX: The Template Six coupon widget stopped the page with a fatal error because of a misspelled function name.
+* FIX: The expiration date conversion that runs after a plugin update failed on any site with at least one coupon, so the conversion never completed.
+* Updated Freemius SDK to the latest version.
+
+= 3.2.9 =
+
+* FIX: 404 errors for the coupon and deal icons. The minified stylesheets pointed one directory level short, so the browser requested assets/css/img/ instead of assets/img/.
+* FIX: Same 404 issue for the loader and coupon icons in the admin area.
+* FIX: A coupon without an expiration date could throw a JavaScript error and stop the remaining coupons on the page from initializing.
+* Tested with WordPress 7.1.
 
 = 3.2.8 =
 

@@ -116,7 +116,7 @@ class WPCD_Preview_Metabox {
 		/** Alternative Template Variables */
 		global $coupon_id;
 		$disable_coupon_title_link = get_option( 'wpcd_disable-coupon-title-link' );
-		$coupon_title_tag          = get_option( 'wpcd_coupon-title-tag', 'h1' );
+		$coupon_title_tag          = wpcd_safe_title_tag( get_option( 'wpcd_coupon-title-tag', 'h1' ), 'h1' );
 		$dt_coupon_type_name       = get_option( 'wpcd_dt-coupon-type-text' );
 
 		/** Seven Template Variables */

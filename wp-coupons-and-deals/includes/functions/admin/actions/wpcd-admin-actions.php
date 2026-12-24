@@ -37,6 +37,18 @@ add_action( 'wpcd_shortcode_insert_button_div', 'wpcd_shortcode_insert_button', 
 add_action('wp_ajax_wpcd_process_import', 'wpcd_import_process_php');
 
 function wpcd_import_process_php() {
+	/**
+	 * This route publishes coupons and creates category and vendor terms, so it
+	 * needs the same capability as the import screen and the coupon post type.
+	 * The nonce checked further down only proves the request was not forged; it
+	 * says nothing about whether this user is allowed to import.
+	 *
+	 * @since 3.2.10
+	 */
+	if ( ! current_user_can( WPCD_Plugin::ALLOWED_ROLE_META_CAP ) ) {
+		wp_die( -1, 403 );
+	}
+
     $params = json_decode( file_get_contents( 'php://input' ) );
 
 	$wpcd_coupon_templates = array( 'Template One', 'Template Two',

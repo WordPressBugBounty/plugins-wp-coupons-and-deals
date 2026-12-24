@@ -58,7 +58,7 @@ class WPCD_Custom_Taxonomy_Image {
             <td>
                 <input type="hidden" class="custom-img-id" name="term_meta[image_id]" id="term_meta[image_id]" size="25"
                        style="width:60%;"
-                       value="<?php echo wp_strip_all_tags($term_meta['image_id']) ?: ''; ?>"><br/>
+                       value="<?php echo ! empty( $term_meta['image_id'] ) ? absint( $term_meta['image_id'] ) : ''; ?>"><br/>
                 <!-- Your image container -->
                 <div class="custom-img-container" style="width:250px;">
 					<?php if ( $you_have_img ) : ?>

@@ -3,7 +3,7 @@
 /**
  * Plugin Name: WP Coupons and Deals
  * Plugin URI: https://wpcouponsdeals.com/
- * Version: 3.2.8
+ * Version: 3.2.10
  * Description: Best WordPress Coupon Plugin. Generate more affiliate sales with coupon codes and deals.
  * Author: WP Coupons and Deals
  * Author URI: https://wpcouponsdeals.com/
@@ -94,6 +94,25 @@ function wpcd_expire_date_convert_run(  $instance, $extras  ) {
     wpcd_expire_date_convert();
 }
 
+/**
+ * Convert one stored expire date to a timestamp.
+ *
+ * This has to live at the top level. It used to be declared inside
+ * wpcd_expire_date_convert(), after the loop that calls it, and a nested
+ * declaration only comes into existence once the enclosing function has run
+ * past it. So on any site with at least one coupon the first call was a fatal
+ * "Call to undefined function", the conversion never finished, and the
+ * wpcd_expire_date_converted flag was never set, so it failed again on every
+ * later update.
+ */
+function wpcd_expire_data_convert(  $coupon_id, $meta_name  ) {
+    $expire_date = get_post_meta( $coupon_id, $meta_name, true );
+    if ( !empty( $expire_date ) && (string) (int) $expire_date != $expire_date ) {
+        $expire_date = strtotime( $expire_date );
+        update_post_meta( $coupon_id, $meta_name, $expire_date );
+    }
+}
+
 function wpcd_expire_date_convert() {
     if ( get_option( 'wpcd_expire_date_converted' ) ) {
         return;
@@ -104,20 +123,12 @@ function wpcd_expire_date_convert() {
         foreach ( $coupons_id as $id ) {
             if ( $id && is_array( $id ) && array_key_exists( 'id', $id ) ) {
                 $coupon_id = $id['id'];
-                expire_data_convert( $coupon_id, 'coupon_details_expire-date' );
-                expire_data_convert( $coupon_id, 'coupon_details_second-expire-date' );
-                expire_data_convert( $coupon_id, 'coupon_details_third-expire-date' );
+                wpcd_expire_data_convert( $coupon_id, 'coupon_details_expire-date' );
+                wpcd_expire_data_convert( $coupon_id, 'coupon_details_second-expire-date' );
+                wpcd_expire_data_convert( $coupon_id, 'coupon_details_third-expire-date' );
             }
         }
     }
-    function expire_data_convert(  $coupon_id, $meta_name  ) {
-        $expire_date = get_post_meta( $coupon_id, $meta_name, true );
-        if ( !empty( $expire_date ) && (string) (int) $expire_date != $expire_date ) {
-            $expire_date = strtotime( $expire_date );
-            update_post_meta( $coupon_id, $meta_name, $expire_date );
-        }
-    }
-
     add_option( 'wpcd_expire_date_converted', '1' );
 }
 
